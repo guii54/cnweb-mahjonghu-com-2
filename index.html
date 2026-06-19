@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.2, user-scalable=yes">
+  <title>麻将胡了 · 生活与牌局的交汇</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef5f4;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #174a4a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2rem;
+      width: 100%;
+    }
+
+    /* 杂志式横幅 */
+    .hero {
+      background: linear-gradient(145deg, #0a4c4c 0%, #1e6d6d 100%);
+      color: #f0faf9;
+      padding: 2.2rem 1.8rem;
+      border-radius: 40px 40px 40px 12px;
+      box-shadow: 0 12px 28px rgba(20, 80, 80, 0.20);
+      margin-bottom: 2.4rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      word-break: break-word;
+    }
+
+    .hero h1 small {
+      font-size: 1.1rem;
+      font-weight: 300;
+      opacity: 0.75;
+      display: inline-block;
+      margin-left: 0.3rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.9;
+      max-width: 75%;
+      margin-top: 0.5rem;
+      color: #d7f0ed;
+    }
+
+    @media (max-width: 500px) {
+      .hero h1 { font-size: 1.9rem; }
+      .hero p { max-width: 100%; }
+    }
+
+    /* 背景说明（杂志引言） */
+    .context-card {
+      background: white;
+      padding: 1.8rem 1.6rem;
+      border-radius: 28px;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 14px rgba(30, 90, 80, 0.06);
+      border-left: 6px solid #2e8b8b;
+      font-size: 1rem;
+      color: #1d3b3b;
+    }
+
+    .context-card strong {
+      color: #1b6b6b;
+      font-weight: 600;
+    }
+
+    /* 三段自然介绍 -> 网格卡片 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.3rem;
+      margin: 2.2rem 0 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 1.6rem 1.2rem;
+      border-radius: 28px;
+      box-shadow: 0 6px 12px rgba(30, 80, 70, 0.04);
+      transition: all 0.2s ease;
+      border: 1px solid #d3e6e4;
+      position: relative;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: #47a3a3;
+      box-shadow: 0 12px 22px rgba(30, 100, 100, 0.10);
+    }
+
+    .feature-card .tag {
+      display: inline-block;
+      background: #d7f0ed;
+      color: #065252;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.8rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      color: #104a4a;
+    }
+
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #2c5a5a;
+    }
+
+    /* 场景 + 提示混合区 */
+    .mix-area {
+      background: #f8fffe;
+      border-radius: 32px;
+      padding: 1.8rem 1.6rem;
+      margin: 2rem 0 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      align-items: flex-start;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+      border: 1px solid #cde2e0;
+    }
+
+    .mix-item {
+      flex: 1 1 180px;
+    }
+
+    .mix-item .emoji-badge {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .mix-item h4 {
+      font-weight: 500;
+      color: #0e5a5a;
+      margin-bottom: 0.2rem;
+      font-size: 1.1rem;
+    }
+
+    .mix-item p {
+      font-size: 0.9rem;
+      color: #2d5e5e;
+    }
+
+    /* FAQ 精简摘要 */
+    .faq-mini {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem 1.6rem;
+      margin-top: 1.2rem;
+      border: 1px solid #cfe3e1;
+    }
+
+    .faq-mini details {
+      border-bottom: 1px solid #dbeae8;
+      padding: 0.7rem 0;
+    }
+
+    .faq-mini details:last-of-type {
+      border-bottom: none;
+    }
+
+    .faq-mini summary {
+      font-weight: 500;
+      cursor: pointer;
+      color: #154f4f;
+      padding: 0.2rem 0;
+      font-size: 0.98rem;
+    }
+
+    .faq-mini summary::marker {
+      color: #2d9292;
+    }
+
+    .faq-mini .answer {
+      color: #2f6060;
+      padding: 0.5rem 0.2rem 0.2rem;
+      font-size: 0.92rem;
+    }
+
+    /* 页尾访问提示 */
+    .footer-note {
+      margin-top: 2.4rem;
+      padding: 1.8rem 1.2rem 1.2rem;
+      text-align: center;
+      border-top: 2px dashed #b7d5d2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-note p {
+      max-width: 480px;
+      font-size: 0.95rem;
+      color: #1b5959;
+    }
+
+    .footer-note .link-wrap {
+      background: #dbf0ed;
+      padding: 0.55rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .footer-note .link-wrap:hover {
+      background: #b8ddd9;
+    }
+
+    .footer-note a {
+      color: #003d3d;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-note a:visited {
+      color: #1d5a5a;
+    }
+
+    .credit {
+      margin-top: 0.6rem;
+      font-size: 0.75rem;
+      color: #6e9996;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #c6dbd8;
+      margin: 1.6rem 0 0.6rem;
+      opacity: 0.3;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 420px) {
+      .hero { padding: 1.8rem 1.2rem; }
+      .feature-grid { gap: 1rem; }
+      .mix-area { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 首页横幅 -->
+  <div class="hero">
+    <h1>麻将胡了 <small>· 闲趣之间</small></h1>
+    <p>牌局如小聚，清脆的碰杠与熟悉的牌面，藏着最放松的生活节奏。</p>
+  </div>
+
+  <!-- 背景说明 -->
+  <div class="context-card">
+    <strong>▎不只是牌戏</strong> —— 麻将桌是很多人日常闲谈、家庭团圆的缩影。每一张牌的取舍，都是局面与心情的微妙平衡。在忙碌间隙，约上朋友或线上凑一局，已成为一种自在的消遣方式。从老式竹牌到如今的数字牌桌，麻将的感染力始终未变。
+  </div>
+
+  <!-- 三段自然介绍 · 网格卡片 -->
+  <div class="feature-grid">
+    <div class="feature-card">
+      <span class="tag">节奏</span>
+      <h3>从容出牌</h3>
+      <p>抓牌、思考、取舍，短短十几秒，却足以让人从杂务中抽离。麻将胡了的魅力就在这不紧不慢的节奏里，每局有期待，也有小转折。</p>
+    </div>
+    <div class="feature-card">
+      <span class="tag">联结</span>
+      <h3>牌桌对话</h3>
+      <p>无论面对面还是在线，麻将胡了都营造出一种轻快的社交气氛。一句“碰”、“杠”或会心一笑，熟悉的默契就藏在牌里。</p>
+    </div>
+    <div class="feature-card">
+      <span class="tag">策略</span>
+      <h3>取舍之间</h3>
+      <p>留什么、打什么，每一轮都有小小的博弈。不追求惊险，更在意判断与直觉的平衡，这也是麻将胡了让人放松但又保持专注的原因。</p>
+    </div>
+  </div>
+
+  <!-- 场景 + 提示混合（杂志穿插） -->
+  <div class="mix-area">
+    <div class="mix-item">
+      <span class="emoji-badge">🀄</span>
+      <h4>日常小聚</h4>
+      <p>周末午后、节假日，几张牌桌就能撑起一阵欢笑。麻将胡了不挑场合，随意又尽兴。</p>
+    </div>
+    <div class="mix-item">
+      <span class="emoji-badge">☕</span>
+      <h4>独处时刻</h4>
+      <p>一个人也能享受麻将胡了的韵律，打开一局，放松精神，就像跟自己下一盘小棋。</p>
+    </div>
+    <div class="mix-item">
+      <span class="emoji-badge">📱</span>
+      <h4>指尖牌局</h4>
+      <p>手机、电脑上都能找到熟悉牌桌，感觉不变。随时开始，轻松收场。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 (杂志式折叠) -->
+  <div class="faq-mini">
+    <details>
+      <summary>麻将胡了适合新手吗？</summary>
+      <div class="answer">规则不复杂，碰、杠、听、胡几项基本操作就能上手。很多玩家都是从朋友教一局开始的。</div>
+    </details>
+    <details>
+      <summary>线上与线下感觉一样吗？</summary>
+      <div class="answer">氛围不同，但思考过程和胡牌的愉快感很相似。线上更灵活，随时可以凑一局。</div>
+    </details>
+    <details>
+      <summary>需要很在意胜负吗？</summary>
+      <div class="answer">多数人更在意过程中的互动和小小的策略乐趣，胜负只是谈资之一。</div>
+    </details>
+  </div>
+
+  <!-- 页尾访问提示 (自然嵌入链接) -->
+  <div class="footer-note">
+    <p>如果你也对这种从容的牌局氛围感兴趣，不妨在浏览器中搜索 <a href="https://cnweb-mahjonghu.com">麻将胡了</a>，了解更多关于牌戏与生活的细节。</p>
+    <div class="link-wrap">
+      <a href="https://cnweb-mahjonghu.com">麻将胡了</a>
+    </div>
+    <div class="credit">· 一局一欢喜 ·</div>
+  </div>
+
+  <hr>
+  <!-- 极简脚注，保证页面完整 -->
+  <div style="text-align: center; font-size: 0.7rem; color: #7aa5a2; padding: 0.4rem 0 0.2rem;">
+    杂志专题 · 牌戏生活
+  </div>
+
+</div>
+</body>
+</html>

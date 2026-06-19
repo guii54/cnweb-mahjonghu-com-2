@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guii54.github.io/cnweb-mahjonghu-com-2/sitemap.xml
